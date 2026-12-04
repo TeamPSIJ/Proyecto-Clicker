@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Programmer Clicker</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <div class="oficina" id="oficina">
+
+        <!-- 1. ARRIBA: la sala con tus empleados -->
+        <header class="plantilla">
+            <div class="plantilla-info">
+                <h1>Programmer Clicker</h1>
+                <span id="infoPlantilla">👥 0 personas · 🤖 0 máquinas</span>
+                <small id="infoDistraidos">La oficina está vacía</small>
+                <button class="btn" id="btnMejoras" type="button">🌳 Mejoras</button>
+            </div>
+
+            <div class="sala">
+                <!-- Decoración de la pared -->
+                <div class="ventana" aria-hidden="true"></div>
+                <div class="reloj" aria-hidden="true"></div>
+                <div class="planta" aria-hidden="true">🪴</div>
+                <!-- Aquí principal.js mete una mesa por cada empleado -->
+                <div class="puestos" id="puestos"></div>
+            </div>
+        </header>
+
+        <!-- 2. EN MEDIO: tu monitor (con el contador) y la cafetera -->
+        <section class="zona-media">
+            <main class="monitor">
+                <div class="monitor-marco">
+                    <!-- Al hacer clic en la pantalla se abre el árbol de mejoras -->
+                    <div class="portada" id="portada" role="button" tabindex="0" aria-label="Abrir el árbol de mejoras">
+                        <div class="editor-barra"><span></span><span></span><span></span><b>programa.js</b></div>
+                        <div class="editor-lineas" id="editor"></div>
+                        <div class="contador">
+                            <strong id="CodeLine">0</strong>
+                            <span class="unidad">líneas de código</span>
+                            <small id="Stats">Por clic: 1 · Por segundo: 0 · Empleados: 0</small>
+                            <span class="abrir">Abrir mejoras ▸</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="monitor-pie"></div>
+                <div class="monitor-base"></div>
+            </main>
+
+            <aside class="minijuego-cafe">
+                <span class="cafe-titulo">☕ Cafetera</span>
+                <div class="escena-cafe" id="escenaCafe">
+                    <div class="cafetera-cabeza"></div>
+                    <div class="vapor"><i></i><i></i><i></i></div>
+                    <div class="taza-cuerpo">
+                        <div class="cafe-liquido" id="cafeLiquido"></div>
+                        <div class="cafe-zona" id="cafeZona"></div>
+                    </div>
+                    <div class="taza-asa"></div>
+                    <div class="cafe-chorro" id="cafeChorro"></div>
+                </div>
+                <p class="cafe-estado" id="cafeEstado">Mantén pulsado y suelta en la zona dorada</p>
+                <div class="cafe-efecto"><div id="cafeBarra"></div></div>
+                <button class="btn" id="cafeBoton" type="button">Mantén para servir</button>
+            </aside>
+        </section>
+
+        <!-- 3. ABAJO: tu mesa, con el teclado y el ratón -->
+        <footer class="mesa">
+            <div class="minijuego-teclado" id="teclado">
+                <div class="tec-cabecera">
+                    <span id="tecMensaje">Pulsa las teclas iluminadas cuando la carga pase por la zona dorada</span>
+                    <div class="tec-combo" id="tecCombo"><i></i><i></i><i></i><i></i><i></i><b>×1</b></div>
+                </div>
+                <!-- Aquí principal.js dibuja las teclas -->
+                <div class="tec-teclas" id="tecTeclas"></div>
+            </div>
+
+            <div class="zona-click">
+                <button type="button" id="miBoton">
+                    <img draggable="false" id="spriteMouse" src="Sprites/Mouseclick UI (32x32)/Mouse1.png" alt="Click">
+                </button>
+                <span>Clic</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ÁRBOL DE MEJORAS: ocupa casi toda la pantalla -->
+    <div class="capa-arbol" id="capaArbol">
+        <div class="arbol" id="arbol">
+            <div class="arbol-barra">
+                <button class="btn" id="atras" type="button">← Volver a la oficina</button>
+                <span class="chip" id="LineasArbol">0 líneas</span>
+            </div>
+            <div class="mapa" id="mapa">
+                <svg class="conexiones" id="conexiones" viewBox="0 0 1400 500" aria-hidden="true"></svg>
+            </div>
+            <aside class="ficha" id="ficha" aria-live="polite"></aside>
+        </div>
+    </div>
+
+    <!-- FINAL: aparece al comprar "Origen binario" -->
+    <div class="final" id="final" hidden>
+        <div class="final-lluvia" id="lluvia" aria-hidden="true"></div>
+        <div class="final-caja">
+            <h2>Origen binario</h2>
+            <p>Has escrito <b id="finalLineas">0</b> líneas de código.</p>
+            <p>En la oficina ya no queda nadie: solo máquinas escribiendo unos y ceros para otras máquinas.</p>
+            <button class="btn" id="finalSeguir" type="button">Seguir mirando</button>
+        </div>
+    </div>
+
+    <script src="principal.js"></script>
+</body>
+
+</html>
