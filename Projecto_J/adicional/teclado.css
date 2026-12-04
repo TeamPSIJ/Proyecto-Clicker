@@ -1,0 +1,43 @@
+.flexible{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+#teclado{
+    border: solid black 1px;
+    padding: 20px;
+    text-align: center;
+}
+
+.impar{
+    border: 1px black solid;
+    min-width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+#medio td{
+    position: relative;
+    left: 10px;
+}
+
+.par{
+    border: 1px black solid;
+    min-width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+button{
+    padding: 10px;
+}
+
+.objetivo{
+    background-color: red;
+}
+
+/* #espacio{
+
+} */

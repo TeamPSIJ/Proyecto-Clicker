@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://daheml6to8ld8"]
+
+[ext_resource type="Script" uid="uid://b68gtkvrvpsc6" path="res://derecha.gd" id="1_rs8mn"]
+[ext_resource type="Texture2D" uid="uid://c05s3gicpo3yb" path="res://madera.jpg" id="2_ndqvl"]
+[ext_resource type="Texture2D" uid="uid://dbnougvt2mesr" path="res://monitor.png" id="3_53ol7"]
+
+[node name="Node2D" type="Node2D" unique_id=52607801]
+script = ExtResource("1_rs8mn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1960342681]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.29891354, 0.49458706, 1, 1)
+
+[node name="Madera" type="Sprite2D" parent="." unique_id=709283671]
+position = Vector2(564.9999, 633.00006)
+rotation = 0.061086528
+scale = Vector2(3.4818766, 0.99999994)
+skew = 0.5235988
+texture = ExtResource("2_ndqvl")
+
+[node name="centro" type="Button" parent="." unique_id=1191534986]
+offset_top = 32.0
+offset_right = 92.0
+offset_bottom = 612.0
+
+[node name="Monitor" type="Sprite2D" parent="." unique_id=621893601]
+position = Vector2(557.00006, 416.99997)
+scale = Vector2(1.5479325, 1.5479324)
+texture = ExtResource("3_53ol7")
+
+[connection signal="pressed" from="centro" to="." method="pressed_centro"]

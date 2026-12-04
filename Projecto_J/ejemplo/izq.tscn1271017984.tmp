@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://f8wa4dlelrmn"]
+
+[ext_resource type="Script" uid="uid://b05oh6kwjk6g3" path="res://izq.gd" id="1_o1cgk"]
+[ext_resource type="Texture2D" uid="uid://4jdn1bl5ee1k" path="res://8686-cafetera-espresso-philips-bar320-60-12-l-16-bares-molinillo-ceramico-foto.png" id="2_n5wnp"]
+
+[node name="Node2D" type="Node2D" unique_id=1315856454]
+script = ExtResource("1_o1cgk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1562000897]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.9364828, 0.24636951, 0.09827835, 1)
+
+[node name="centro" type="Button" parent="." unique_id=1713861001]
+offset_left = 1087.0
+offset_top = 35.0
+offset_right = 1153.0
+offset_bottom = 633.0
+
+[node name="8686CafeteraEspressoPhilipsBar3206012L16BaresMolinilloCeramicoFoto" type="Sprite2D" parent="." unique_id=1944227980]
+position = Vector2(430, 406)
+scale = Vector2(1.4264152, 1.3037739)
+texture = ExtResource("2_n5wnp")
+
+[node name="paso1" type="Button" parent="." unique_id=310063890]
+offset_left = 327.0
+offset_top = 193.0
+offset_right = 565.0
+offset_bottom = 246.0
+
+[node name="paso2" type="Button" parent="." unique_id=698522141]
+visible = false
+offset_left = 142.0
+offset_top = 292.0
+offset_right = 220.0
+offset_bottom = 594.0
+
+[node name="paso3" type="Button" parent="." unique_id=1623944061]
+visible = false
+offset_left = 514.0
+offset_top = 382.0
+offset_right = 752.0
+offset_bottom = 446.0
+
+[node name="paso4" type="Button" parent="." unique_id=782905738]
+visible = false
+offset_left = 417.0
+offset_top = 393.0
+offset_right = 478.0
+offset_bottom = 460.0
+
+[node name="TextoCafe" type="Label" parent="." unique_id=462119306]
+offset_left = 361.0
+offset_top = 101.0
+offset_right = 569.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 40
+text = "Falta cafe!!"
+
+[connection signal="pressed" from="centro" to="." method="pressed_centro"]
+[connection signal="pressed" from="paso1" to="." method="pressed_1_a_2"]
+[connection signal="pressed" from="paso2" to="." method="pressed_2_a_3"]
+[connection signal="pressed" from="paso3" to="." method="pressed_3_a_4"]
+[connection signal="pressed" from="paso4" to="." method="pressed_4_a_imagen"]
