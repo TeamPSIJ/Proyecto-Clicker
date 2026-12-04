@@ -1,0 +1,902 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    color: #333;
+    /* La pared de la oficina: arriba clara y abajo un zócalo más oscuro */
+    background: linear-gradient(#efe4d0 0 62%, #d9c6a5 62% 63%, #e3d3b6 63%);
+}
+
+/* La oficina entera: tres filas (empleados, monitor + café, mesa) */
+.oficina {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px 14px 0;
+    gap: 14px;
+}
+
+.btn {
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: bold;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #e0a34a;
+    cursor: pointer;
+}
+
+.btn-sec { background-color: transparent; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* Números que suben y se desvanecen al ganar algo */
+.flota {
+    position: absolute;
+    right: 24px;
+    top: 28px;
+    z-index: 5;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #e0a34a;
+    text-shadow: 0 1px 0 #333;
+    pointer-events: none;
+    animation: flota 0.9s ease-out forwards;
+}
+
+@keyframes flota {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-34px); }
+}
+
+@keyframes sacudida {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+
+/* =====================================================
+   1. ARRIBA: LA SALA DE LOS EMPLEADOS
+   ===================================================== */
+.plantilla {
+    display: flex;
+    gap: 14px;
+    height: 132px;
+    flex-shrink: 0;
+}
+
+.plantilla-info {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background-color: #fff8ee;
+    font-size: 14px;
+}
+
+.plantilla-info h1 { font-size: 17px; }
+.plantilla-info small { color: #b42318; font-weight: bold; min-height: 16px; }
+.plantilla-info .btn { margin-top: auto; }
+
+/* La sala: pared clara arriba y suelo de madera abajo */
+.sala {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 60px, rgba(0, 0, 0, 0.08) 60px 62px) bottom / 100% 34px no-repeat,
+        linear-gradient(#f6eee0 0, #f6eee0 calc(100% - 34px), #8a6440 calc(100% - 34px));
+}
+
+/* Decoración de la pared */
+.ventana {
+    position: absolute;
+    top: 10px;
+    left: 24px;
+    width: 120px;
+    height: 58px;
+    border: 4px solid #6b4f35;
+    border-radius: 4px;
+    background:
+        linear-gradient(#6b4f35, #6b4f35) center / 4px 100% no-repeat,
+        linear-gradient(90deg, #6b4f35, #6b4f35) center / 100% 4px no-repeat,
+        linear-gradient(#9fd3f2, #d7eefb);
+}
+
+.reloj {
+    position: absolute;
+    top: 14px;
+    right: 70px;
+    width: 34px;
+    height: 34px;
+    border: 3px solid #333;
+    border-radius: 50%;
+    background:
+        linear-gradient(#333, #333) 50% 30% / 2px 40% no-repeat,
+        linear-gradient(#333, #333) 65% 50% / 35% 2px no-repeat,
+        #fff;
+}
+
+.planta { position: absolute; right: 14px; bottom: 26px; font-size: 40px; }
+
+/* Las mesas de los empleados se ponen en fila sobre el suelo */
+.puestos {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 0 70px 6px 16px;
+    overflow-x: auto;
+}
+
+.puestos:empty::before {
+    content: "La oficina está vacía. Contrata gente en el árbol de mejoras.";
+    margin: 0 auto 50px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: rgba(255, 248, 238, 0.9);
+    color: #6b5a45;
+    font-size: 14px;
+}
+
+/* Cada empleado: persona + pantalla + mesa (todo dibujado con CSS) */
+.puesto {
+    position: relative;
+    flex: 0 0 76px;
+    height: 100px;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: default;
+    animation: llega 0.5s ease-out;
+}
+
+.puesto .persona {
+    position: absolute;
+    left: 8px;
+    bottom: 34px;
+    font-size: 32px;
+    line-height: 1;
+    animation: tecleo 0.5s ease-in-out infinite alternate;
+}
+
+.puesto .mini-pantalla {
+    position: absolute;
+    right: 6px;
+    bottom: 34px;
+    width: 28px;
+    height: 22px;
+    border: 2px solid #333;
+    border-radius: 3px;
+    background-color: #14161f;
+    box-shadow: inset 0 0 8px #4fc3f7;
+}
+
+.puesto .escritorio {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    height: 20px;
+    border: 2px solid #333;
+    border-radius: 3px;
+    background-color: #b07a45;
+}
+
+/* Las patas de la mesa */
+.puesto .escritorio::before,
+.puesto .escritorio::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: 4px;
+    height: 12px;
+    background-color: #333;
+}
+.puesto .escritorio::before { left: 6px; }
+.puesto .escritorio::after { right: 6px; }
+
+/* El bocadillo que sale cuando se distrae o se va */
+.puesto .burbuja {
+    display: none;
+    position: absolute;
+    left: 18px;
+    top: -6px;
+    padding: 1px 5px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    background-color: #fff;
+    font-size: 16px;
+    line-height: 1.2;
+    animation: rebote 0.6s ease-in-out infinite alternate;
+}
+
+.puesto .flota { left: -20px; right: -20px; top: -14px; text-align: center; font-size: 16px; }
+
+/* Distraído: deja de teclear, la pantalla se apaga y puedes hacer clic en él */
+.puesto.distraido { cursor: pointer; }
+.puesto.distraido .burbuja { display: block; }
+.puesto.distraido .persona { animation: none; transform: rotate(-10deg); }
+.puesto.distraido .mini-pantalla { box-shadow: none; background-color: #444; }
+.puesto.distraido .escritorio { box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.5); }
+.puesto.distraido:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* Las máquinas brillan en violeta */
+.puesto.robot .mini-pantalla { box-shadow: inset 0 0 8px #b39dff; }
+.puesto.robot .escritorio { background-color: #8c8fa3; }
+
+/* Despedido: sale la caja y desaparece */
+.puesto.se-va .burbuja { display: block; animation: none; }
+.puesto.se-va {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1s 0.4s, transform 1s 0.4s;
+}
+
+@keyframes tecleo { to { transform: translateY(-3px); } }
+@keyframes rebote { to { transform: translateY(-4px); } }
+@keyframes llega { from { opacity: 0; transform: translateY(14px); } }
+
+
+/* =====================================================
+   2. EN MEDIO: MONITOR Y CAFETERA
+   ===================================================== */
+.zona-media {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    min-height: 0;
+}
+
+/* El monitor: marco oscuro, cuello y base */
+.monitor {
+    flex: 3;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.monitor-marco {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    padding: 12px;
+    border: 2px solid #111;
+    border-radius: 14px;
+    background-color: #2b2f3a;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.monitor-pie { width: 70px; height: 14px; flex-shrink: 0; background-color: #3a3f4d; border: 2px solid #111; border-top: none; }
+.monitor-base { width: 200px; height: 10px; flex-shrink: 0; background-color: #3a3f4d; border: 2px solid #111; border-radius: 6px 6px 0 0; border-bottom: none; }
+
+/* La pantalla del monitor: editor de código + número grande */
+.portada {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #14161f;
+    color: #cdd6f4;
+    font-family: ui-monospace, Consolas, "Courier New", monospace;
+    cursor: pointer;
+    user-select: none;
+}
+
+.portada:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: -6px;
+}
+
+.editor-barra {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: #0e1016;
+    color: #8b93a7;
+    font-size: 13px;
+}
+
+.editor-barra span { width: 11px; height: 11px; border-radius: 50%; }
+.editor-barra span:nth-child(1) { background: #ff5f56; }
+.editor-barra span:nth-child(2) { background: #ffbd2e; }
+.editor-barra span:nth-child(3) { background: #27c93f; }
+.editor-barra b { margin-left: 8px; font-weight: normal; }
+
+/* Las líneas nuevas entran por abajo y las viejas salen por arriba */
+.editor-lineas {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 14px 18px;
+    font-size: 15px;
+}
+
+.editor-lineas:empty::before {
+    content: "// Haz clic en el ratón para escribir código";
+    color: #7c8599;
+}
+
+.linea {
+    display: flex;
+    gap: 16px;
+    height: 26px;
+    line-height: 26px;
+    white-space: pre;
+    animation: entra 0.3s ease-out;
+}
+
+.linea .num { width: 5ch; text-align: right; color: #4b5263; flex-shrink: 0; }
+.linea i { font-style: normal; }
+.linea .kw { color: #c792ea; } /* palabras clave */
+.linea .fn { color: #82aaff; } /* funciones */
+.linea .st { color: #a5d6a7; } /* textos */
+.linea .nu { color: #f7b267; } /* números */
+.linea .cm { color: #7c8599; } /* comentarios */
+.linea .bi { color: #5ee08a; } /* unos y ceros del final */
+
+/* El cursor parpadea al final de la última línea */
+.linea:last-child .cod::after {
+    content: "▍";
+    color: #e0a34a;
+    animation: parpadeo 1s steps(2) infinite;
+}
+
+@keyframes entra {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0; }
+}
+
+/* A la derecha de la pantalla: el número grande */
+.contador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+}
+
+#CodeLine {
+    font-size: clamp(36px, 5vw, 88px);
+    font-weight: 700;
+    line-height: 1;
+    color: #e0a34a;
+    text-shadow: 0 0 28px rgba(224, 163, 74, 0.35);
+    font-variant-numeric: tabular-nums;
+}
+
+.unidad { color: #9aa5ce; font-size: 16px; }
+#Stats { margin-top: 8px; color: #8b93a7; font-size: 13px; }
+
+.abrir {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border: 2px solid #e0a34a;
+    border-radius: 999px;
+    color: #e0a34a;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.portada:hover .abrir,
+.portada:focus-visible .abrir {
+    background-color: #e0a34a;
+    color: #14161f;
+}
+
+/* --- Cafetera: mantén pulsado y suelta en la zona dorada --- */
+.minijuego-cafe {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    background-color: #fff8ee;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cafe-titulo { font-weight: bold; }
+
+.escena-cafe { position: relative; width: 170px; height: 200px; flex-shrink: 0; }
+.escena-cafe .flota { left: 0; right: 0; top: 12px; }
+
+/* La boquilla de la cafetera, de donde sale el chorro */
+.cafetera-cabeza {
+    position: absolute;
+    left: 45px;
+    top: -4px;
+    width: 60px;
+    height: 12px;
+    border: 2px solid #333;
+    border-radius: 0 0 8px 8px;
+    background-color: #555;
+}
+
+/* La taza. Si cambias estas medidas, cambia también TAZA_Y y TAZA_ALTO en principal.js */
+.taza-cuerpo {
+    position: absolute;
+    left: 20px;
+    top: 50px;
+    width: 110px;
+    height: 130px;
+    border: 3px solid #333;
+    border-radius: 4px 4px 30px 30px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.taza-asa {
+    position: absolute;
+    left: 126px;
+    top: 76px;
+    width: 34px;
+    height: 56px;
+    border: 6px solid #333;
+    border-left: none;
+    border-radius: 0 28px 28px 0;
+}
+
+.cafe-liquido {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0;
+    background: linear-gradient(#7a4a2b, #4a2c18);
+    box-shadow: inset 0 5px 0 #a9744a; /* la crema de arriba */
+}
+
+.cafe-zona {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: rgba(224, 163, 74, 0.35);
+    border-top: 2px dashed #c9861f;
+    border-bottom: 2px dashed #c9861f;
+}
+
+.cafe-chorro {
+    position: absolute;
+    left: 71px;
+    top: 0;
+    width: 8px;
+    height: 0;
+    border-radius: 0 0 4px 4px;
+    background-color: #5b3a29;
+}
+
+.vapor { position: absolute; left: 38px; top: 6px; width: 70px; height: 40px; opacity: 0; transition: opacity 0.5s; }
+.vapor i { position: absolute; bottom: 0; width: 6px; height: 28px; border-radius: 6px; background-color: rgba(90, 70, 50, 0.25); animation: vapor 2.4s ease-in infinite; }
+.vapor i:nth-child(1) { left: 8px; }
+.vapor i:nth-child(2) { left: 32px; animation-delay: 0.8s; }
+.vapor i:nth-child(3) { left: 56px; animation-delay: 1.6s; }
+.escena-cafe.caliente .vapor { opacity: 1; }
+
+@keyframes vapor {
+    from { opacity: 0; transform: translateY(10px) scaleY(0.6); }
+    30%  { opacity: 1; }
+    to   { opacity: 0; transform: translateY(-18px) scaleY(1.2); }
+}
+
+.escena-cafe.fallo .taza-cuerpo { animation: sacudida 0.4s; border-color: #b42318; }
+
+.cafe-estado { width: 100%; min-height: 36px; font-size: 14px; line-height: 1.3; color: #555; }
+.cafe-efecto { width: 100%; height: 8px; flex-shrink: 0; border-radius: 4px; background-color: #e8dcc8; overflow: hidden; }
+.cafe-efecto div { width: 0; height: 100%; background-color: #c9861f; transition: width 0.2s linear; }
+#cafeBoton { width: 100%; touch-action: none; user-select: none; }
+.btn.ocupado { opacity: 0.5; cursor: not-allowed; }
+
+
+/* =====================================================
+   3. ABAJO: LA MESA (teclado + ratón)
+   ===================================================== */
+.mesa {
+    display: flex;
+    gap: 14px;
+    height: 220px;
+    flex-shrink: 0;
+    margin: 0 -14px;       /* la mesa llega de borde a borde */
+    padding: 16px 14px 14px;
+    border-top: 3px solid #333;
+    background:
+        linear-gradient(#c48b52 0 8px, transparent 8px),
+        repeating-linear-gradient(90deg, #a8743f 0 180px, #a06e3b 180px 360px);
+}
+
+/* --- El teclado: un aparato oscuro con teclas claras --- */
+.minijuego-teclado {
+    flex: 3;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 16px 14px;
+    border: 2px solid #111;
+    border-radius: 14px;
+    background-color: #2b2f3a;
+    color: #cdd6f4;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.tec-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 18px;
+    font-size: 13px;
+    color: #a9b1c6;
+}
+
+.tec-combo { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.tec-combo i { width: 16px; height: 6px; border-radius: 3px; background: #444a5e; transition: background-color 0.2s; }
+.tec-combo i.on { background: #e0a34a; }
+.tec-combo b { margin-left: 6px; min-width: 2ch; color: #e0a34a; }
+
+.tec-teclas {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.tec-fila { display: flex; gap: 6px; }
+.tec-fila:nth-child(2) { margin-left: 18px; }
+.tec-fila:nth-child(3) { margin-left: -24px; }
+
+/* Cada tecla. Dentro lleva la carga (azul) y la zona dorada */
+.tecla {
+    position: relative;
+    width: clamp(32px, 4vw, 52px);
+    height: 40px;
+    padding: 0;
+    border: 2px solid #111;
+    border-radius: 7px;
+    background-color: #e9e4da;
+    box-shadow: 0 4px 0 #8f887c;
+    color: #555;
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
+    transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.tecla-fondo { position: absolute; inset: 0; border-radius: 5px; overflow: hidden; }
+.tecla-carga { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background-color: rgba(79, 195, 247, 0.6); }
+.tecla-carga.en-zona { background-color: rgba(224, 163, 74, 0.85); }
+
+.tecla-zona {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed #c9861f;
+    border-bottom: 2px dashed #c9861f;
+    background-color: rgba(224, 163, 74, 0.25);
+}
+
+.tecla b { position: relative; }
+
+/* Tecla iluminada: es la que tienes que pulsar */
+.tecla.activa {
+    background-color: #fff;
+    color: #111;
+    box-shadow: 0 4px 0 #8f887c, 0 0 0 3px #e0a34a, 0 0 16px rgba(224, 163, 74, 0.7);
+}
+.tecla.activa .tecla-zona { display: block; }
+
+.tecla.pulsada { transform: translateY(3px); box-shadow: 0 1px 0 #8f887c; }
+.tecla.mal { background-color: #f4b4ae; animation: sacudida 0.25s; }
+.tecla.perfecta { background-color: #cfe8d5; }
+.tecla:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+.tecla .flota { left: -40px; right: -40px; top: -26px; text-align: center; font-size: 16px; }
+
+/* --- El ratón, sobre su alfombrilla --- */
+.zona-click {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border: 2px solid #111;
+    border-radius: 14px;
+    background-color: #2f4b6e;
+    color: #dfe8f3;
+    font-weight: bold;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.zona-click button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.zona-click img {
+    width: 110px;
+    image-rendering: pixelated;
+    display: block;
+}
+
+
+/* =====================================================
+   4. ÁRBOL DE MEJORAS (casi a pantalla completa)
+   ===================================================== */
+
+/* Fondo oscuro que tapa la oficina mientras miras las mejoras */
+.capa-arbol {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background-color: rgba(20, 22, 31, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+}
+
+.capa-arbol.abierto {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.arbol {
+    position: relative;
+    width: calc(100vw - 40px);
+    height: calc(100vh - 40px);
+    overflow: hidden;
+    border: 3px solid #333;
+    border-radius: 14px;
+    background: radial-gradient(#d9cdb8 1.5px, transparent 1.5px) 0 0 / 26px 26px, #fff8ee;
+    transform: scale(0.95);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.capa-arbol.abierto .arbol { transform: none; }
+.arbol.con-zoom { cursor: zoom-out; }
+
+/* Barra del árbol: botón para volver y contador pequeño */
+.arbol-barra {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.arbol-barra .btn { font-size: 16px; }
+
+.chip {
+    padding: 8px 14px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #fff8ee;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* El mapa entero: es lo que se mueve y escala (el zoom) */
+.mapa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1400px;  /* mismo tamaño que W y H en principal.js */
+    height: 500px;
+    transform-origin: 0 0;
+}
+
+/* La animación suave. La clase "anim" la añade principal.js al arrancar */
+.mapa.anim {
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.conexiones {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1400px;
+    height: 500px;
+}
+
+.conexiones line {
+    stroke: #999;
+    stroke-width: 5;
+    stroke-dasharray: 10 10; /* discontinua = sin desbloquear */
+}
+
+.conexiones line.on {
+    stroke: #2f7d4f;
+    stroke-dasharray: none; /* continua = desbloqueada */
+}
+
+/* Cada mejora es un círculo grande. left y top los pone el JS */
+.nodo {
+    position: absolute;
+    width: 108px;
+    height: 108px;
+    margin: -54px 0 0 -54px; /* mitad del tamaño: x,y es el CENTRO del círculo */
+    border: 3px solid #333;
+    border-radius: 50%;
+    background-color: #fff8ee;
+    font: inherit;
+    font-size: 46px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.nodo:hover { transform: scale(1.06); }
+
+.nodo .etiqueta {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    width: max-content;
+    max-width: 190px;
+    padding: 1px 8px;
+    background-color: #fff8ee; /* el fondo tapa las líneas que pasan por detrás */
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #333;
+    pointer-events: none; /* el clic atraviesa el texto y llega al botón */
+}
+
+/* El icono de "Origen binario" es texto: 01 */
+.bin { font-family: ui-monospace, Consolas, monospace; font-weight: bold; font-size: 0.8em; color: #2f7d4f; }
+
+/* Los tres estados: el JS solo cambia la clase y el CSS decide el aspecto */
+.nodo.bloqueada  { opacity: 0.45; filter: grayscale(1); border-style: dashed; }
+.nodo.disponible { box-shadow: 0 0 0 8px rgba(224, 163, 74, 0.45); }
+.nodo.comprada   { background-color: #cfe8d5; border-color: #2f7d4f; }
+.nodo.sel        { outline: 4px solid #333; outline-offset: 8px; }
+/* Tipos de mejora: las de IA en violeta y el final en rojo */
+.nodo.ia:not(.comprada)  { border-color: #6d4fc2; }
+.nodo.ia.disponible      { box-shadow: 0 0 0 8px rgba(109, 79, 194, 0.35); }
+.nodo.fin:not(.comprada) { border-color: #b42318; }
+.nodo.fin.disponible     { box-shadow: 0 0 0 8px rgba(180, 35, 24, 0.35); }
+.nodo:focus-visible { outline: 4px solid #2563eb; outline-offset: 8px; }
+
+/* Ficha de información: entra desde la derecha */
+.ficha {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 340px;
+    max-width: 45%;
+    padding: 20px;
+    border: 3px solid #333;
+    border-radius: 10px;
+    background-color: #fff;
+    cursor: default;
+    transform: translateX(calc(100% + 30px)); /* escondida fuera de la ventana */
+    transition: transform 0.5s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ficha.abierta { transform: translateX(0); }
+.ficha h3 { font-size: 22px; margin-bottom: 8px; }
+.ficha p { margin-bottom: 10px; font-size: 16px; line-height: 1.45; color: #555; }
+.ficha .ficha-efecto { color: #2f7d4f; font-weight: bold; }
+.ficha .ficha-estado { color: #333; font-weight: bold; }
+.ficha-botones { display: flex; gap: 8px; margin-top: 14px; }
+.ficha-botones .btn { font-size: 16px; }
+
+
+/* =====================================================
+   5. EL FINAL
+   ===================================================== */
+.final {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: #07090d;
+    animation: aparece 1.5s ease-out;
+}
+
+.final[hidden] { display: none; }
+
+.final-lluvia {
+    position: absolute;
+    inset: -50% 0 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: 4px;
+    word-break: break-all;
+    color: rgba(94, 224, 138, 0.25);
+    animation: lluvia 20s linear infinite;
+}
+
+.final-caja {
+    position: relative;
+    max-width: 520px;
+    padding: 30px;
+    border: 2px solid #5ee08a;
+    border-radius: 12px;
+    background-color: rgba(7, 9, 13, 0.9);
+    color: #cdd6f4;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.final-caja h2 { margin-bottom: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 36px; color: #5ee08a; }
+.final-caja p { margin-bottom: 10px; }
+.final-caja .btn { margin-top: 10px; }
+
+@keyframes aparece { from { opacity: 0; } }
+@keyframes lluvia { to { transform: translateY(33%); } }
+
+
+/* =====================================================
+   6. AJUSTES
+   ===================================================== */
+
+/* Si el sistema tiene activado "reducir movimiento", sin animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .mapa.anim, .ficha, .capa-arbol, .arbol, .puesto.se-va { transition: none; }
+    .linea, .linea:last-child .cod::after, .flota, .tecla.mal, .vapor i,
+    .escena-cafe.fallo .taza-cuerpo, .puesto, .puesto .persona, .puesto .burbuja,
+    .final, .final-lluvia { animation: none; }
+}
+
+/* Ventanas estrechas: la pantalla del monitor solo muestra el número */
+@media (max-width: 900px) {
+    .portada { grid-template-columns: 1fr; }
+    .editor-lineas { display: none; }
+    .plantilla-info { width: 170px; }
+    .ventana, .reloj { display: none; }
+}

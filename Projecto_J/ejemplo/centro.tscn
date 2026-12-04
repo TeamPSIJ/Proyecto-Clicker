@@ -1,0 +1,505 @@
+[gd_scene format=3 uid="uid://caweop2vix0rr"]
+
+[ext_resource type="Script" uid="uid://crek833he1qey" path="res://centro.gd" id="1_e1kn8"]
+[ext_resource type="Texture2D" uid="uid://c01yk5781d4j5" path="res://taza.png" id="2_cl85a"]
+[ext_resource type="Texture2D" uid="uid://c05s3gicpo3yb" path="res://madera.jpg" id="2_wjahk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cl85a"]
+bg_color = Color(0, 0.47058824, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgime"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5kuo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32xx3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2sgpm"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6xk1"]
+
+[node name="Node2D" type="Node2D" unique_id=1533725652]
+script = ExtResource("1_e1kn8")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=820906731]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Madera" type="Sprite2D" parent="." unique_id=134289512]
+position = Vector2(573.00006, 565.5)
+scale = Vector2(3.1206436, 0.57666665)
+texture = ExtResource("2_wjahk")
+
+[node name="der" type="Button" parent="." unique_id=1589277129]
+offset_left = 1098.0
+offset_top = 43.0
+offset_right = 1148.0
+offset_bottom = 556.0
+
+[node name="izq" type="Button" parent="." unique_id=198647689]
+offset_left = 4.0
+offset_top = 64.0
+offset_right = 54.0
+offset_bottom = 577.0
+
+[node name="Taza" type="Sprite2D" parent="." unique_id=972803817]
+position = Vector2(997, 424)
+scale = Vector2(0.22812504, 0.23000005)
+texture = ExtResource("2_cl85a")
+
+[node name="TiempoCafe" type="Label" parent="." unique_id=404769267]
+offset_left = 898.0
+offset_top = 298.0
+offset_right = 1076.0
+offset_bottom = 362.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_cl85a")
+
+[node name="ContadorCafe" type="Timer" parent="." unique_id=51001065]
+wait_time = 30.0
+one_shot = true
+
+[node name="Raton" type="Button" parent="." unique_id=1562673791]
+offset_left = 962.0
+offset_top = 513.0
+offset_right = 1076.0
+offset_bottom = 631.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mgime")
+text = "raton"
+
+[node name="Texto_Puntos" type="Label" parent="." unique_id=661130941]
+offset_left = 934.0
+offset_top = 38.0
+offset_right = 1059.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_g5kuo")
+text = "Puntos:"
+
+[node name="Puntos" type="Label" parent="." unique_id=1158984542]
+offset_left = 924.0
+offset_top = 111.0
+offset_right = 1068.0
+offset_bottom = 163.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_32xx3")
+
+[node name="NodeTeclado" type="Node2D" parent="." unique_id=1385516399]
+position = Vector2(405, 940)
+scale = Vector2(1, 0.99999994)
+skew = 0.43633235
+
+[node name="Teclado" type="ColorRect" parent="NodeTeclado" unique_id=866871030]
+offset_left = -444.23737
+offset_top = -499.83023
+offset_right = -18.420654
+offset_bottom = -345.3573
+scale = Vector2(1.12, 1)
+color = Color(0.12, 0.12, 0.12, 1)
+
+[node name="NodeQ" type="Node2D" parent="." unique_id=1690171842]
+position = Vector2(184.00002, 508)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="Q" type="Button" parent="NodeQ" unique_id=1509006019]
+offset_left = -10.129375
+offset_top = -12.137136
+offset_right = 14.870625
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "Q"
+
+[node name="NodeW" type="Node2D" parent="." unique_id=2110379515]
+position = Vector2(230.99997, 508)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="W" type="Button" parent="NodeW" unique_id=2078772734]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "W"
+
+[node name="NodeE" type="Node2D" parent="." unique_id=677087504]
+position = Vector2(274, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="E" type="Button" parent="NodeE" unique_id=1873202333]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "E"
+
+[node name="NodeR" type="Node2D" parent="." unique_id=44220481]
+position = Vector2(317, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="R" type="Button" parent="NodeR" unique_id=1123016677]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "R"
+
+[node name="NodeT" type="Node2D" parent="." unique_id=811689095]
+position = Vector2(360, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="T" type="Button" parent="NodeT" unique_id=640176777]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "T"
+
+[node name="NodeY" type="Node2D" parent="." unique_id=856525418]
+position = Vector2(404, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="Y" type="Button" parent="NodeY" unique_id=975569621]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "Y"
+
+[node name="NodeU" type="Node2D" parent="." unique_id=2058046357]
+position = Vector2(447, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="U" type="Button" parent="NodeU" unique_id=1732458371]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "U"
+
+[node name="NodeI" type="Node2D" parent="." unique_id=319901445]
+position = Vector2(491, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="I" type="Button" parent="NodeI" unique_id=194591649]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "I"
+
+[node name="NodeO" type="Node2D" parent="." unique_id=902633753]
+position = Vector2(536, 507.99997)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="O" type="Button" parent="NodeO" unique_id=476644165]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "O"
+
+[node name="NodeP" type="Node2D" parent="." unique_id=575292450]
+position = Vector2(580, 508)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="P" type="Button" parent="NodeP" unique_id=1128685765]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "P"
+
+[node name="NodeA" type="Node2D" parent="." unique_id=262608953]
+position = Vector2(187, 548.0001)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="A" type="Button" parent="NodeA" unique_id=1017573346]
+offset_left = -10.129375
+offset_top = -12.137136
+offset_right = 14.870625
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "A"
+
+[node name="NodeS" type="Node2D" parent="." unique_id=1589421262]
+position = Vector2(233.99995, 548.0001)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="S" type="Button" parent="NodeS" unique_id=1761354377]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "S"
+
+[node name="NodeD" type="Node2D" parent="." unique_id=726379518]
+position = Vector2(276.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="D" type="Button" parent="NodeD" unique_id=408769416]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "D"
+
+[node name="NodeF" type="Node2D" parent="." unique_id=1607808007]
+position = Vector2(319.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="F" type="Button" parent="NodeF" unique_id=179397379]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "F"
+
+[node name="NodeG" type="Node2D" parent="." unique_id=606712539]
+position = Vector2(362.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="G" type="Button" parent="NodeG" unique_id=1081327089]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "G"
+
+[node name="NodeH" type="Node2D" parent="." unique_id=1373845945]
+position = Vector2(406.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="H" type="Button" parent="NodeH" unique_id=357500388]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "H"
+
+[node name="NodeJ" type="Node2D" parent="." unique_id=1799472687]
+position = Vector2(449.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="J" type="Button" parent="NodeJ" unique_id=869904837]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "J"
+
+[node name="NodeK" type="Node2D" parent="." unique_id=1018989369]
+position = Vector2(493.99997, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="K" type="Button" parent="NodeK" unique_id=1721857726]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "K"
+
+[node name="NodeL" type="Node2D" parent="." unique_id=73409018]
+position = Vector2(539, 548.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="L" type="Button" parent="NodeL" unique_id=898354590]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "L"
+
+[node name="NodeÑ" type="Node2D" parent="." unique_id=1604217649]
+position = Vector2(585, 548)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="Ñ" type="Button" parent="NodeÑ" unique_id=1696974098]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "Ñ"
+
+[node name="NodeZ" type="Node2D" parent="." unique_id=528891376]
+position = Vector2(191, 588.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="Z" type="Button" parent="NodeZ" unique_id=584822843]
+offset_left = -10.129375
+offset_top = -12.137136
+offset_right = 14.870625
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "Z"
+
+[node name="NodeX" type="Node2D" parent="." unique_id=913892777]
+position = Vector2(237.99995, 588.00006)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="X" type="Button" parent="NodeX" unique_id=1455030108]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "X"
+
+[node name="NodeC" type="Node2D" parent="." unique_id=1178979590]
+position = Vector2(280.99997, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="C" type="Button" parent="NodeC" unique_id=1153367830]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "C"
+
+[node name="NodeV" type="Node2D" parent="." unique_id=537719341]
+position = Vector2(323.99997, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="V" type="Button" parent="NodeV" unique_id=140282496]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "V"
+
+[node name="NodeB" type="Node2D" parent="." unique_id=1220440170]
+position = Vector2(366.99997, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="B" type="Button" parent="NodeB" unique_id=1561797582]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "B"
+
+[node name="NodeN" type="Node2D" parent="." unique_id=328880462]
+position = Vector2(410.99997, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="N" type="Button" parent="NodeN" unique_id=199332564]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "N"
+
+[node name="NodeM" type="Node2D" parent="." unique_id=1874681207]
+position = Vector2(453.99997, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="M" type="Button" parent="NodeM" unique_id=1752275799]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "M"
+
+[node name="NodeCOMA" type="Node2D" parent="." unique_id=1680454440]
+position = Vector2(498, 588)
+scale = Vector2(1.5, 1.5000001)
+skew = 0.43633235
+
+[node name="COMA" type="Button" parent="NodeCOMA" unique_id=829570928]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = ","
+
+[node name="NodePUNTO" type="Node2D" parent="." unique_id=363537649]
+position = Vector2(543, 588)
+scale = Vector2(1.5, 1.5)
+skew = 0.43633235
+
+[node name="PUNTO" type="Button" parent="NodePUNTO" unique_id=1911518957]
+offset_left = -12.1293745
+offset_top = -12.137136
+offset_right = 12.8706255
+offset_bottom = 12.862864
+theme_override_styles/normal = SubResource("StyleBoxFlat_2sgpm")
+text = "."
+
+[node name="Teclado" type="Button" parent="." unique_id=1063782545]
+offset_left = 660.0
+offset_top = 518.0
+offset_right = 750.0
+offset_bottom = 608.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g6xk1")
+text = "minijuego
+teclado"
+
+[connection signal="pressed" from="der" to="." method="pressed_der"]
+[connection signal="pressed" from="izq" to="." method="pressed_izq"]
+[connection signal="pressed" from="Raton" to="." method="_on_raton_pressed"]
+[connection signal="pressed" from="NodeQ/Q" to="." method="tecla_tecleada" binds= ["Q"]]
+[connection signal="pressed" from="NodeW/W" to="." method="tecla_tecleada" binds= ["W"]]
+[connection signal="pressed" from="NodeE/E" to="." method="tecla_tecleada" binds= ["E"]]
+[connection signal="pressed" from="NodeR/R" to="." method="tecla_tecleada" binds= ["R"]]
+[connection signal="pressed" from="NodeT/T" to="." method="tecla_tecleada" binds= ["T"]]
+[connection signal="pressed" from="NodeY/Y" to="." method="tecla_tecleada" binds= ["Y"]]
+[connection signal="pressed" from="NodeU/U" to="." method="tecla_tecleada" binds= ["U"]]
+[connection signal="pressed" from="NodeI/I" to="." method="tecla_tecleada" binds= ["I"]]
+[connection signal="pressed" from="NodeO/O" to="." method="tecla_tecleada" binds= ["O"]]
+[connection signal="pressed" from="NodeP/P" to="." method="tecla_tecleada" binds= ["P"]]
+[connection signal="pressed" from="Teclado" to="." method="_start_miniJuego_teclado"]

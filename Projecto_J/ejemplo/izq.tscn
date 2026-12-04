@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://f8wa4dlelrmn"]
+
+[ext_resource type="Script" uid="uid://b05oh6kwjk6g3" path="res://izq.gd" id="1_o1cgk"]
+[ext_resource type="Texture2D" uid="uid://4jdn1bl5ee1k" path="res://8686-cafetera-espresso-philips-bar320-60-12-l-16-bares-molinillo-ceramico-foto.png" id="2_n5wnp"]
+[ext_resource type="Texture2D" uid="uid://c05s3gicpo3yb" path="res://madera.jpg" id="3_n5wnp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n5wnp"]
+bg_color = Color(0.83, 0.39618668, 0.016599983, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dp4a2"]
+bg_color = Color(0.83137256, 0.39607844, 0.015686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsdyw"]
+bg_color = Color(0.83137256, 0.39607844, 0.015686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_id2fw"]
+bg_color = Color(0.83137256, 0.39607844, 0.015686275, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1315856454]
+script = ExtResource("1_o1cgk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1562000897]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.9364828, 0.24636951, 0.09827835, 1)
+
+[node name="Madera" type="Sprite2D" parent="." unique_id=313382674]
+position = Vector2(632.1986, 653.3121)
+rotation = -0.061086524
+scale = Vector2(3.2705176, 1.0612606)
+skew = -0.5235988
+texture = ExtResource("3_n5wnp")
+
+[node name="centro" type="Button" parent="." unique_id=1713861001]
+offset_left = 1087.0
+offset_top = 35.0
+offset_right = 1153.0
+offset_bottom = 633.0
+
+[node name="8686CafeteraEspressoPhilipsBar3206012L16BaresMolinilloCeramicoFoto" type="Sprite2D" parent="." unique_id=1944227980]
+position = Vector2(534, 369.5001)
+scale = Vector2(1.4264152, 1.3037739)
+texture = ExtResource("2_n5wnp")
+
+[node name="paso1" type="Button" parent="." unique_id=310063890]
+offset_left = 431.00003
+offset_top = 156.50009
+offset_right = 669.0
+offset_bottom = 209.50009
+theme_override_styles/normal = SubResource("StyleBoxFlat_n5wnp")
+
+[node name="paso2" type="Button" parent="." unique_id=698522141]
+visible = false
+offset_left = 246.00003
+offset_top = 255.50009
+offset_right = 324.00003
+offset_bottom = 557.5001
+theme_override_styles/normal = SubResource("StyleBoxFlat_dp4a2")
+
+[node name="paso3" type="Button" parent="." unique_id=1623944061]
+visible = false
+offset_left = 618.0
+offset_top = 345.5001
+offset_right = 856.0
+offset_bottom = 409.5001
+theme_override_styles/normal = SubResource("StyleBoxFlat_vsdyw")
+
+[node name="paso4" type="Button" parent="." unique_id=782905738]
+visible = false
+offset_left = 521.0
+offset_top = 356.5001
+offset_right = 582.0
+offset_bottom = 423.5001
+theme_override_styles/normal = SubResource("StyleBoxFlat_id2fw")
+
+[node name="TextoCafe" type="Label" parent="." unique_id=462119306]
+offset_left = 465.00003
+offset_top = 64.50009
+offset_right = 673.0
+offset_bottom = 119.50009
+theme_override_font_sizes/font_size = 40
+text = "Falta cafe!!"
+
+[connection signal="pressed" from="centro" to="." method="pressed_centro"]
+[connection signal="pressed" from="paso1" to="." method="pressed_1_a_2"]
+[connection signal="pressed" from="paso2" to="." method="pressed_2_a_3"]
+[connection signal="pressed" from="paso3" to="." method="pressed_3_a_4"]
+[connection signal="pressed" from="paso4" to="." method="pressed_4_a_imagen"]
