@@ -1,0 +1,15 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796231890
+8686-cafetera-espresso-philips-bar320-60-12-l-16-bares-molinillo-ceramico-foto.png::CompressedTexture2D::2054262599280490798::1795635860::1795635853::1::::<><><>0<>0<>29124decaed5e4c7a11603a656d177c0<>res://.godot/imported/8686-cafetera-espresso-philips-bar320-60-12-l-16-bares-molinillo-ceramico-foto.png-33352d49c05d50777c1c7acbddec97fc.ctex::
+centro.gd::GDScript::5974976835608279504::1795826956::0::1::::<>Node2D<><>0<>0<><>::
+centro.tscn::PackedScene::4818526377586991055::1795826956::0::1::::<><><>0<>0<><>::uid://crek833he1qey::::res://centro.gd<>uid://c01yk5781d4j5::::res://taza.png<>uid://c05s3gicpo3yb::::res://madera.jpg
+derecha.gd::GDScript::4630798092872339283::1795635554::0::1::::<>Node2D<><>0<>0<><>::
+derecha.tscn::PackedScene::7173977619384726331::1795815947::0::1::::<><><>0<>0<><>::uid://b68gtkvrvpsc6::::res://derecha.gd<>uid://c05s3gicpo3yb::::res://madera.jpg<>uid://dbnougvt2mesr::::res://monitor.png
+export_presets.cfg::TextFile::-1::1795827036::0::1::::<><><>0<>0<><>::
+global.gd::GDScript::2195107133814013110::1795826068::0::1::::<>Node<><>0<>0<><>::
+icon.svg::CompressedTexture2D::3404831020735286645::1795628724::1795628731::1::::<><><>0<>0<>f5b90c5438dd9d099dd948f88c26d386<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+izq.gd::GDScript::4203937290405702788::1795813308::0::1::::<>Node2D<><>0<>0<><>::
+izq.tscn::PackedScene::420405986232151585::1795815961::0::1::::<><><>0<>0<><>::uid://b05oh6kwjk6g3::::res://izq.gd<>uid://4jdn1bl5ee1k::::res://8686-cafetera-espresso-philips-bar320-60-12-l-16-bares-molinillo-ceramico-foto.png<>uid://c05s3gicpo3yb::::res://madera.jpg
+madera.jpg::CompressedTexture2D::6590637026667973953::1795814936::1795814965::1::::<><><>0<>0<>2dff7a596ed8101d0828cc5b83368d63<>res://.godot/imported/madera.jpg-d813c1ee974afcf2b020a366cae82e86.ctex::
+monitor.png::CompressedTexture2D::7257173907777765685::1795815885::1795815890::1::::<><><>0<>0<>7a6e55922fbaf21d44df46a0751ff5b9<>res://.godot/imported/monitor.png-020ff28679723cefe6deec9a535ef88e.ctex::
+taza.png::CompressedTexture2D::6582712972376521116::1795636400::1795636400::1::::<><><>0<>0<>becd89d20af227801b8afbe6343f07f5<>res://.godot/imported/taza.png-b59136ea47e0211bd82f22a482f93aca.ctex::
